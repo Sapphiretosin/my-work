@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model Assignment</title>
+    <style>
+        /* Task 1: Basic Box Model Practice */
+        .container {
+            /* Set a fixed width and height for the container */
+            width: 500px;
+            height: 300px;
+            /* Apply a background color */
+            background-color: lightgray;
+            /* Task 3.1: Increase padding to 40px */
+            /* This adds space between the border and the content div */
+            padding: 40px;
+            /* Task 2.2: Add a border */
+            /* This gives the container a 2px solid black border */
+            border: 2px solid black;
+            /* Position the container relative to its normal flow */
+            position: relative;
+            /* Center the container on the page for better presentation */
+            margin: 50px auto;
+        }
+
+        /* Task 1.2: Add Content */
+        .content {
+            /* Set a fixed width and height for the content div */
+            width: 400px;
+            height: 200px;
+            /* Apply a background color */
+            background-color: white;
+            /* Task 2.1: Add margins of 20px */
+            /* This creates space around the element, pushing it away from other elements */
+            margin: 20px auto;
+            /* Task 3.2: Overflow Property */
+            /* This adds a vertical scrollbar when the content exceeds the div's height */
+            overflow: scroll;
+        }
+
+        /* Task 4.1: Absolute Positioning */
+        .absolute {
+            width: 50px;
+            height: 50px;
+            background-color: coral;
+            /* Position is relative to the nearest positioned ancestor (in this case, the container) */
+            position: absolute;
+            /* Move the element 20px from the top and left edges of the container */
+            top: 20px;
+            left: 20px;
+        }
+
+        /* Task 4.2: Relative Positioning */
+        .relative {
+            width: 50px;
+            height: 50px;
+            background-color: steelblue;
+            /* Position is relative to the element's normal position */
+            position: relative;
+            /* Move the element based on its normal position */
+            top: 50%;
+            left: 50%;
+            /* Use a transform to truly center the element relative to its own size */
+            transform: translate(-50%, -50%);
+        }
+
+        /* Task 5.1: Floating Elements */
+        .float-left {
+            width: 150px;
+            height: 100px;
+            background-color: darkgreen;
+            /* Float the element to the left */
+            float: left;
+            margin-right: 10px; /* Add some space between floated divs */
+        }
+
+        .float-right {
+            width: 150px;
+            height: 100px;
+            background-color: darkorange;
+            /* Float the element to the right */
+            float: right;
+            margin-left: 10px; /* Add some space between floated divs */
+        }
+
+        /* Clear floats to prevent the container from collapsing */
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Task 1.2: Content Div with overflow text -->
+        <div class="content">
+            <p>
+                This is the content div. This text is added to exceed the height of the container,
+                triggering the vertical scrollbar. The CSS `overflow: scroll` property
+                ensures that we can still view all the text. The box model consists
+                of margins, borders, padding, and the actual content. Each of these
+                properties contributes to the final size and layout of an element on the page.
+                This is a fundamental concept in CSS that is essential for building and
+                styling web layouts. Understanding how these properties interact is key to
+                creating responsive and visually appealing web pages.
+            </p>
+            <p>
+                This is more content to ensure the scrollbar appears as a result of overflow.
+                The box model is crucial for layout control. The content box contains the
+                actual content. Padding is the space between the content and the border.
+                The border itself is the line around the padding and content. Finally,
+                the margin is the space outside the border, creating a gap between the
+                element and other elements on the page. By manipulating these properties,
+                you have fine-grained control over your web page's design.
+            </p>
+        </div>
+        
+        <!-- Task 4.1: Absolute Positioning -->
+        <div class="absolute">Absolute</div>
+
+        <!-- Task 4.2: Relative Positioning -->
+        <div class="relative">Relative</div>
+
+        <!-- Task 5.1: Floating Elements -->
+        <div class="clearfix">
+            <div class="float-left">Float Left</div>
+            <div class="float-right">Float Right</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

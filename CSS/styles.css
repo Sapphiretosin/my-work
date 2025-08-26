@@ -1,0 +1,10 @@
+body{
+    background-color: aqua;
+    H1{ 
+        color: RED;
+        background-color: black;
+    }
+}
+p{
+    color: blue;
+}
